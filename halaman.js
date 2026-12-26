@@ -76,3 +76,20 @@ for (const b of document.querySelectorAll(".pilih button")) b.onclick = () => {
   pasang(b.textContent);
 };
 pasang("mata");
+
+// Video ada di YouTube dan baru dimuat setelah diketuk. Isi kodenya dari youtu.be/KODE; selama kosong, bagiannya tersembunyi.
+const YOUTUBE = { mendatar: "", tegak: "" };
+const promo = $("promo"), sempit = matchMedia("(max-width: 760px)").matches && YOUTUBE.tegak;
+const kode = sempit || YOUTUBE.mendatar;
+if (kode) {
+  $("video").hidden = false;
+  if (sempit) { promo.classList.add("tegak"); promo.querySelector("img").src = "video/tegak.jpg"; }
+  promo.onclick = () => {
+    giliran++; audio?.pause(); tombol.disabled = false;
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${kode}?autoplay=1&playsinline=1&rel=0`;
+    f.title = "Video perkenalan Baca Aksara"; f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    f.referrerPolicy = "strict-origin-when-cross-origin"; f.className = promo.className;
+    promo.replaceWith(f);
+  };
+}
