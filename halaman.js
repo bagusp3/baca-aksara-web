@@ -78,7 +78,7 @@ for (const b of document.querySelectorAll(".pilih button")) b.onclick = () => {
 pasang("mata");
 
 // Video ada di YouTube dan baru dimuat setelah diketuk. Isi kodenya dari youtu.be/KODE; selama kosong, bagiannya tersembunyi.
-const YOUTUBE = { mendatar: "", tegak: "" };
+const YOUTUBE = { mendatar: "VxLJEJee7yA", tegak: "cwoy6_5_Af8" };
 const promo = $("promo"), sempit = matchMedia("(max-width: 760px)").matches && YOUTUBE.tegak;
 const kode = sempit || YOUTUBE.mendatar;
 if (kode) {
