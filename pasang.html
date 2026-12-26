@@ -36,7 +36,7 @@
     <ul>
       <li>Buka halaman ini di HP atau tablet yang akan dipakai anak. Alamatnya bacaaksara.bitpreneur.net.</li>
       <li>Perangkatnya memakai Android 8 atau yang lebih baru. iPhone dan iPad belum bisa.</li>
-      <li>Ukuran unduhannya sekitar 23 MB. Internet hanya dibutuhkan untuk mengunduh.</li>
+      <li>Ukuran unduhannya sekitar <span data-ukuran>23 MB</span>. Internet hanya dibutuhkan untuk mengunduh.</li>
     </ul>
   </div>
 </section>
@@ -46,7 +46,7 @@
     <h2>Langkah Pemasangan</h2>
     <p>Baca Aksara belum ada di Google Play, jadi Android akan meminta persetujuanmu beberapa kali. Tulisan di layarmu bisa sedikit berbeda, tergantung merek perangkatnya.</p>
     <ol>
-      <li><h3>Unduh Aplikasinya</h3><p>Ketuk tombol unduh di akhir halaman ini. Kalau browser memperingatkan bahwa berkasnya mungkin berbahaya, periksa namanya. Kalau namanya <b>BacaAksara-1.18.apk</b>, pilih <b>Tetap Download</b>.</p></li>
+      <li><h3>Unduh Aplikasinya</h3><p>Ketuk tombol unduh di akhir halaman ini. Kalau browser memperingatkan bahwa berkasnya mungkin berbahaya, periksa namanya. Kalau namanya <b data-berkas>BacaAksara-1.18.apk</b>, pilih <b>Tetap Download</b>.</p></li>
       <li id="langkah-2"><h3>Buka Berkasnya</h3><p>Setelah unduhan selesai, ketuk pemberitahuannya. Kalau pemberitahuannya hilang, buka aplikasi <b>File</b> atau <b>File Saya</b>, lalu cari di folder <b>Download</b>.</p></li>
       <li><h3>Izinkan Pemasangan</h3><p>Saat pertama kali, Android memberi tahu bahwa browsermu belum boleh memasang aplikasi. Ketuk <b>Setelan</b>, nyalakan <b>Izinkan Dari Sumber Ini</b>, lalu kembali.</p></li>
       <li><h3>Pasang</h3><p>Ketuk <b>Instal</b>. Kalau Google Play Protect menawarkan pemindaian, pilih pindai dan tunggu hasilnya.</p></li>
@@ -70,7 +70,7 @@
 <section class="unduh" id="unduh">
   <div class="isi sempit">
     <h2>Unduh Baca Aksara</h2>
-    <p class="besar">Versi 1.18 untuk Android 8 ke atas, 23 MB.</p>
+    <p class="besar">Versi <span data-versi>1.18</span> untuk Android 8 ke atas, <span data-ukuran>23 MB</span>.</p>
     <p class="aksi tengah"><a class="tombol" id="tombol-unduh" href="https://github.com/bagusp3/baca-aksara-web/releases/download/v1.18/BacaAksara-1.18.apk">Unduh Aplikasi</a></p>
     <div class="lanjut" id="lanjut" hidden tabindex="-1"><p><b>Unduhan dimulai.</b> Setelah selesai, ketuk pemberitahuannya dan lanjutkan dari langkah 2.</p><p><a href="#langkah-2">Lihat Langkah 2</a></p></div>
     <p class="kecilan">Masih ada kendala? Tulis ke <a href="mailto:bitpreneurtechnologyinc@gmail.com?subject=Kendala%20memasang%20Baca%20Aksara">bitpreneurtechnologyinc@gmail.com</a> dan sebutkan merek perangkatnya.</p>
@@ -81,6 +81,14 @@
 <footer><p>Baca Aksara dibuat oleh Bitpreneur.</p><p><a href="https://bagusp3.github.io/baca-aksara-privasi/">Kebijakan Privasi</a></p></footer>
 <script>
 document.getElementById("tombol-unduh").addEventListener("click", () => { document.getElementById("lanjut").hidden = false; });
+// Versi, ukuran, dan tautan mengikuti rilis terbaru. Kalau GitHub tidak menjawab, yang tertulis di halaman tetap dipakai.
+fetch("https://api.github.com/repos/bagusp3/baca-aksara-web/releases/latest").then(r => r.ok ? r.json() : Promise.reject()).then(rilis => {
+  const apk = rilis.assets.find(a => a.name.endsWith(".apk"));
+  if (!apk) return;
+  const isi = (nama, teks) => document.querySelectorAll(`[data-${nama}]`).forEach(e => { e.textContent = teks; });
+  document.getElementById("tombol-unduh").href = apk.browser_download_url;
+  isi("versi", rilis.tag_name.replace(/^v/, "")); isi("berkas", apk.name); isi("ukuran", Math.round(apk.size / 1e6) + " MB");
+}).catch(() => {});
 </script>
 </body>
 </html>

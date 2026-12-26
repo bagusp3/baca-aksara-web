@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jumlah Unduhan Baca Aksara</title>
+<meta name="theme-color" content="#030a27">
+<meta name="robots" content="noindex">
+<link rel="icon" href="gambar/ikon.png">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<header class="atas">
+  <a class="merek" href="./"><img src="gambar/ikon.png" alt="" width="40" height="40"><span>Baca Aksara</span></a>
+  <a class="tautan" href="./">Kembali</a>
+</header>
+
+<main>
+<section class="panduan"><div class="isi sempit">
+  <h1>Jumlah Unduhan</h1>
+  <p class="besar" id="total" role="status">Mengambil angkanya dari GitHub...</p>
+</div></section>
+<section class="siap"><div class="isi sempit">
+  <table class="hitung" id="tabel" hidden><thead><tr><th>Versi</th><th>Tanggal Rilis</th><th>Unduhan</th></tr></thead><tbody></tbody></table>
+  <p>Angka ini menghitung berapa kali APK diunduh dari situs. Orang yang mengunduh dua kali dihitung dua kali, dan APK yang dikirim lewat WhatsApp tidak terhitung.</p>
+</div></section>
+</main>
+<script>
+fetch("https://api.github.com/repos/bagusp3/baca-aksara-web/releases?per_page=100").then(r => r.ok ? r.json() : Promise.reject()).then(rilis => {
+  let total = 0; const badan = document.querySelector("#tabel tbody");
+  for (const r of rilis) {
+    const n = r.assets.filter(a => a.name.endsWith(".apk")).reduce((j, a) => j + a.download_count, 0); total += n;
+    const baris = badan.insertRow();
+    for (const t of [r.tag_name.replace(/^v/, ""), new Date(r.published_at).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }), n.toLocaleString("id-ID")]) baris.insertCell().textContent = t;
+  }
+  document.getElementById("total").textContent = `Baca Aksara sudah diunduh ${total.toLocaleString("id-ID")} kali.`;
+  document.getElementById("tabel").hidden = false;
+}).catch(() => { document.getElementById("total").textContent = "Angkanya belum bisa diambil dari GitHub. Coba lagi beberapa menit lagi."; });
+</script>
+</body>
+</html>

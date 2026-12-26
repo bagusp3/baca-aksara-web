@@ -61,6 +61,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
 .urut{background:#e6f3ff}.urut ol{list-style:none;counter-reset:n;margin:2rem 0 0;padding:0;display:grid;gap:2.2rem}.urut li{counter-increment:n;position:relative;padding-left:4.2rem}
 .urut li::before{content:counter(n);position:absolute;left:0;top:-.2rem;width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;font:800 1.3rem/1 var(--tampil);color:#fff;background:var(--biru)}.urut li p{margin:0}
 .unduh{color:#fff;text-align:center;background:linear-gradient(#0a1b4d,var(--malam))}.unduh .tombol{font-size:1.3rem;padding:1.15rem 2rem}.lanjut{margin:2rem auto 0;max-width:34rem;padding:1.2rem 1.4rem;border-radius:1.2rem;color:var(--tinta);background:var(--langit);text-align:left}.lanjut p:last-child{margin:0}
+.hitung{width:100%;border-collapse:collapse;margin-bottom:1.5rem}.hitung th,.hitung td{padding:.8rem .5rem .8rem 0;text-align:left;border-bottom:1px solid #d5e0ef}.hitung :is(th,td):last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
 
 @media (max-width:760px){
  :root{--judul:min(3.65rem,calc((100vw - 2.5rem)/9.2))}
