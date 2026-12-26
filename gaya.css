@@ -1,5 +1,5 @@
 :root{--malam:#030a27;--biru-tua:#0b2a6b;--biru:#1668c7;--langit:#cfe6fb;--terang:#7fdbff;--kuning:#ffc247;--tinta:#0f1d45;
---tampil:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif;--baca:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+--tampil:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif;--judul:min(3.65rem,5.1vw);--baca:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;font:400 1.0625rem/1.65 var(--baca);color:var(--tinta);background:var(--malam);-webkit-text-size-adjust:100%}
 img{display:block;max-width:100%;height:auto}
@@ -37,7 +37,7 @@ background:radial-gradient(circle at 32% 26%,rgb(255 255 255/.75),transparent 20
 
 .tonton{color:#fff;text-align:center;background:var(--malam)}.tonton button,.tonton iframe{display:block;position:relative;width:min(100%,60rem);aspect-ratio:16/9;margin:2rem auto 0;padding:0;border:0;border-radius:clamp(1rem,2vw,1.6rem);overflow:hidden;background:#0a1b4d;cursor:pointer}.tonton .tegak{aspect-ratio:9/16;width:min(100%,22rem)}
 .tonton button img{width:100%;height:100%;object-fit:cover}.tonton button span{position:absolute;inset:0;margin:auto;width:5.5rem;height:5.5rem;border-radius:50%;background:var(--kuning);box-shadow:0 .35rem 0 #d8912a;transition:transform .15s}.tonton button:hover span{transform:scale(1.08)}.tonton button span::after{content:"";position:absolute;left:2.1rem;top:1.55rem;border:solid transparent;border-width:1.2rem 0 1.2rem 1.9rem;border-left-color:var(--tinta)}
-.cerita{background:#fff}.cerita p{font-size:1.2rem;line-height:1.75}.cerita p:last-child{font-weight:700;margin:0}
+.cerita{background:#fff}.cerita p{font-size:1.2rem;line-height:1.75}.cerita p:last-child{margin:0}
 .langkah{background:#e6f3ff}.langkah ol{list-style:none;margin:3rem 0 0;padding:0;display:grid;gap:clamp(2.5rem,6vw,4.5rem)}
 .langkah li{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}.langkah li:nth-child(2) img{order:2}
 .langkah h3{font-size:clamp(1.7rem,3.5vw,2.4rem);color:var(--biru)}.langkah li p{font-size:1.125rem;margin:0}
@@ -56,7 +56,14 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";position
 .ajak{color:#fff;text-align:center;background:linear-gradient(#0a1b4d,var(--malam))}.ajak [data-huruf] svg{margin-inline:auto;max-width:100%}.ajak .besar{max-width:38rem;margin:1.5rem auto 0}.kecilan{margin:1.6rem 0 0;color:#b9c8ec;overflow-wrap:anywhere}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding:1.6rem max(1.25rem,calc((100% - 70rem)/2));color:#b9c8ec;font-size:.95rem}footer p{margin:0}
 
+.panduan{color:#fff;background:linear-gradient(var(--malam),#0f2f6d)}.panduan h1{font:800 clamp(2.1rem,1.4rem + 3.2vw,3.6rem)/1.1 var(--tampil);margin:0 0 1rem;text-wrap:balance}
+.siap,.kendala{background:#fff}.siap ul{margin:0;padding-left:1.3rem;display:grid;gap:.7rem}
+.urut{background:#e6f3ff}.urut ol{list-style:none;counter-reset:n;margin:2rem 0 0;padding:0;display:grid;gap:2.2rem}.urut li{counter-increment:n;position:relative;padding-left:4.2rem}
+.urut li::before{content:counter(n);position:absolute;left:0;top:-.2rem;width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;font:800 1.3rem/1 var(--tampil);color:#fff;background:var(--biru)}.urut li p{margin:0}
+.unduh{color:#fff;text-align:center;background:linear-gradient(#0a1b4d,var(--malam))}.unduh .tombol{font-size:1.3rem;padding:1.15rem 2rem}.lanjut{margin:2rem auto 0;max-width:34rem;padding:1.2rem 1.4rem;border-radius:1.2rem;color:var(--tinta);background:var(--langit);text-align:left}.lanjut p:last-child{margin:0}
+
 @media (max-width:760px){
+ :root{--judul:min(3.65rem,calc((100vw - 2.5rem)/9.2))}
  .hero{background:linear-gradient(#030a27,#0f2f6d);display:block;min-height:0;padding-top:2.5rem}.hero::after{content:"";display:block;margin-top:1rem;aspect-ratio:1008/940;background:url(gambar/angkasa-hp.webp) center/cover;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
  .langkah li,.berdua,.dua,.aman dl{grid-template-columns:1fr}.langkah li:nth-child(2) img{order:0}
 }
