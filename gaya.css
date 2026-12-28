@@ -58,6 +58,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;
 
 .panduan{color:#fff;background:linear-gradient(var(--malam),#0f2f6d)}.panduan h1{font:800 clamp(2.1rem,1.4rem + 3.2vw,3.6rem)/1.1 var(--tampil);margin:0 0 1rem;text-wrap:balance}
 .siap,.kendala{background:#fff}.siap ul{margin:0;padding-left:1.3rem;display:grid;gap:.7rem}
+.naskah{background:#fff;overflow-wrap:anywhere}.naskah h2{font-size:1.45rem;margin:2.4rem 0 .6rem}.naskah h2:first-child{margin-top:0}.naskah ul{margin:0 0 1rem;padding-left:1.3rem;display:grid;gap:.5rem}
 .urut{background:#e6f3ff}.urut ol{list-style:none;counter-reset:n;margin:2rem 0 0;padding:0;display:grid;gap:2.2rem}.urut li{counter-increment:n;position:relative;padding-left:4.2rem}
 .urut li::before{content:counter(n);position:absolute;left:0;top:-.2rem;width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;font:800 1.3rem/1 var(--tampil);color:#fff;background:var(--biru)}.urut li p{margin:0}
 .unduh{color:#fff;text-align:center;background:linear-gradient(#0a1b4d,var(--malam))}.unduh .tombol{font-size:1.3rem;padding:1.15rem 2rem}.lanjut{margin:2rem auto 0;max-width:34rem;padding:1.2rem 1.4rem;border-radius:1.2rem;color:var(--tinta);background:var(--langit);text-align:left}.lanjut p:last-child{margin:0}
